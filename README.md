@@ -74,10 +74,33 @@ A zero-cost, zero-server micro web tool: everything is client-side JavaScript (n
 | `build_og.py` | Rebuilds the 1200×630 OG image with Pillow |
 | `publish_freelance_roi.py` | Creates the repo, pushes files with the Git Data API, enables Pages + HTTPS, verifies live |
 | `sitemap.xml`, `robots.txt`, `.nojekyll` | SEO + Pages |
-| `screenshots/` | Desktop / mobile / print captures (local only, not published) |
+| `qa-mobile.html`, `qa_upload.py` | Local-only 390 px iframe QA wrapper + temporary upload/delete helper (never in the final repo tree) |
+| `screenshots/` | Desktop / mobile / print captures + sample exports (local only, not published) |
 
 ## How to publish again
 
 ```bash
 python3 publish_freelance_roi.py   # reads $GITHUB_NAENGSUSTUDIO_PAT (vault) — never printed
 ```
+
+## QA log (2026-12-23 KST, live browser + DOM on GitHub Pages)
+
+- **i18n**: `en` 237 keys = `ko` 237 keys (0 diff); HTML `data-i18n*` keys 146 + JS `ui[...]` keys 91 → missing 0 in either language, unused 0; `esprima` parse OK.
+- **Default EN sample** (`?lang=en`): goal $1,000 · Etsy 9.5% + $0.45 · price $8.90 · variable $0.50 · fixed $30 → net **$7.10 (79.8%)**, **145** sales/mo, $1,290.50 revenue, break-even **5**, **4.8 / 33.5** per day / week. Stack: platform fees $187.85 · 14.6%, variable $72.50 · 5.6%, fixed $30.00 · 2.3%, net $1,000.15 · 77.5% (inline `svg.stack-svg` 600×34 with clipPath + 4 `<rect>` + `<title>`). Scenario table: Single 145 · Bundle 63 (**Best**) · Mini 427; break-even 5 / 2 / 13; per week 33.5 / 14.5 / 98.5; summary sentence matches.
+- **Default KO sample** (toggle 한): goal ₩200,000 · Etsy 9.5% + ₩630 · price ₩30,000 · variable ₩1,000 · fixed ₩20,000 → net **₩25,520 (85.1%)**, **9** sales/mo, ₩270,000 revenue, break-even **1**, **0.3 / 2.1**. Stack: ₩31,320 11.6% · ₩9,000 3.3% · ₩20,000 7.4% · ₩209,680 77.7%. Scenarios 23 · 10 (**최단**) · 66; break-even 3 / 1 / 6; per week 5.3 / 2.3 / 15.2.
+- **Platform presets**: Etsy 9.5% + 0.45 → Gumroad 12.9% + 0.80 (net $6.45, 160 / BE 5) → Kmong 21.7% + 0 (net $6.47, 160) → Amazon KDP 30% + 0 (net $5.73, 64.4%, 180, BE 6) → Direct · Custom 0 + 0 (net $8.40, 94.4%, 123, BE 4) → Etsy restores (toast shows each preset name; `aria-pressed` follows).
+- **Manual fee edit**: fee % 9.5 → 10 → `Edited` chip appears; net $7.06 (79.3%), 146 units. Editing goal/price does **not** show the chip (verified after fix).
+- **Currency toggle**: `$ USD → ₩ KRW` converts goal 1,000 → 1,400,000, price 8.90 → 12,460, variable 0.50 → 700, fixed 30 → 42,000, fee fixed 0.45 → 630 and all 3 scenario prices/costs; sheet tag becomes `EN · ₩`; switching back restores $8.90 / $0.50 / $30 / $0.45.
+- **Live inputs**: goal 1000 → 2000 → 286 units, $2,545.40 revenue, 9.5 / 66.0 per day / week (Bundle 124, Mini 840). Scenario price 8.90 → 10 → calc line `≈ $8.10 net / sale · 251 sales to goal`. Delete scenario 2 → 2 / 3 (Best moves to Single); `+ Add scenario` → 3 / 3, button disabled, blank card shows `Price is below the fee + variable cost`.
+- **Guardrail**: unit price 0.50 → all KPIs `—`, warning `Price too low: …`, chart & summary hidden, preview meta `—`. Reset → confirm dialog (`Reset the calculator to the example numbers?`) → EN defaults restored, `Saved · HH:MM` shown.
+- **Exports** (`downloads/freelance-roi-2026-12-23.json` 1,898 B · `.csv` 755 B, UTF-8 BOM): JSON carries tool, assumptions, results (`feePerSale 1.3`, `netPerSale 7.1`, `marginPct 79.83`, `unitsToGoalPerMonth 145`, `breakEvenUnitsPerMonth 5`, `dailyTarget 4.83`, `weeklyTarget 33.46`, `monthlyRevenueAtGoal 1290.5`, fees 187.85, variable 72.5, fixed 30, net 1000.15) and 3 scenarios; CSV has summary, assumptions, results and scenarios blocks.
+- **Print / PDF**: EN 86,130 B → **1 page** (594.96 × 841.92 pt, A4 portrait); KO 186,582 B → **1 page**. Page-1 renders reviewed (header, 4 KPIs with sublines, SVG chart + legend, assumptions line, scenario table with Best chip, summary, footer fit one page).
+- **Layout**: 1920 px — `innerWidth 1920`, `docScrollWidth 1905` (no horizontal overflow); mobile 390 px (same-origin iframe wrapper, deleted afterwards, verified 404) — `innerWidth 390`, `docScrollWidth 390`, KPIs 2×2, stack legend 1 column, scenario table inside `.table-scroll` (min-width 600) with swipe hint shown.
+- **Links**: 43 external anchors — 42 carry `utm_source=webtool9&utm_medium=organic` (the other is the YouTube channel); Gumroad 8, Amazon 6 (2 ASINs: `B0HX4DQXVJ` · `B0HX4LBDPH`), Etsy 10 (`naengsustudio.etsy.com`, listing `4646254691`), hub 8, `LAUNCH50` 22 mentions; **`www.` Etsy links 0 · paid Notion product-id fragment 0 · KDP titles under review 0 mentions**; 2 script tags (JSON-LD + `app.js?v=3`), zero third-party requests.
+- **Ad slots**: `#ad-slot-top`, `#ad-slot-side`, `#ad-slot-inline` present and empty → computed `display:none`; no ad script loaded.
+- **Fixed during QA**: (1) KPI sublines clipped on screen → shortened templates (`$1,290.50 revenue` / `covers $30.00`; `매출 ₩270,000` / `고정비 ₩20,000 회수`); (2) `Edited` chip was set on any main input → limited to the two fee inputs; (3) mobile table hint duplicated “same fee & fixed costs” → proper swipe hint (EN / KO); (4) cache-buster `app.js?v=1 → v=2 → v=3`.
+- **Screenshots** (`screenshots/`, visually reviewed): `froi-desktop-top-en.png`, `froi-desktop-controls-sheet-en.png`, `froi-desktop-top-ko.png`, `froi-desktop-controls-sheet-ko.png`, `froi-desktop-resources-en.png`, `froi-desktop-paid-en.png`, `froi-desktop-books-footer-en.png`, `froi-mobile-390-top/controls/sheet/resources/footer-en.png`, `froi-print-en-sample.pdf/.png`, `froi-print-ko-sample.pdf/.png`, `sample-export.json/.csv`.
+
+## Commits (main)
+
+`bfdc24d7561b3bc42a9e9a42656b0ac173c4d250` initial deploy → `1dacf1aec7f5946574b1a461d2f73250767f06bc` QA fixes (KPI sublines · Edited chip · `app.js?v=2`) → `546709c13c18dd0b611ec89378526b946a39214f` temporary `qa-mobile.html` → `0c12a006818c7474c641cf28282888e4debc8356` mobile swipe hint + `app.js?v=3` → `ae3c12b6fc19f6e8d511778dbe21bfb47ad10a93` remove `qa-mobile.html` (verified 404) → README QA-log commit (this file).
