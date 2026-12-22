@@ -235,9 +235,9 @@
         'sheet.kpiNet': 'Net per sale',
         'sheet.kpiNetSub': 'margin {m}%',
         'sheet.kpiUnits': 'Sales to goal',
-        'sheet.kpiUnitsSub': '/ month · {rev} revenue',
+        'sheet.kpiUnitsSub': '{rev} revenue',
         'sheet.kpiBe': 'Break-even',
-        'sheet.kpiBeSub': '/ month · covers {fixed}',
+        'sheet.kpiBeSub': 'covers {fixed}',
         'sheet.kpiDaily': 'Daily · weekly goal',
         'sheet.kpiDailySub': 'sales / day · sales / week',
         'sheet.stackTitle': 'Monthly revenue at goal',
@@ -508,9 +508,9 @@
         'sheet.kpiNet': '건당 순수익',
         'sheet.kpiNetSub': '마진율 {m}%',
         'sheet.kpiUnits': '목표 달성 필요 건수',
-        'sheet.kpiUnitsSub': '월 기준 · 매출 {rev}',
+        'sheet.kpiUnitsSub': '매출 {rev}',
         'sheet.kpiBe': '손익분기 건수',
-        'sheet.kpiBeSub': '월 기준 · 고정비 {fixed} 회수',
+        'sheet.kpiBeSub': '고정비 {fixed} 회수',
         'sheet.kpiDaily': '일일 · 주간 목표',
         'sheet.kpiDailySub': '건 / 일 · 건 / 주',
         'sheet.stackTitle': '목표 달성 시 월 매출 구성',
@@ -1425,14 +1425,26 @@
   /* ============================================================
    *  Events
    * ============================================================ */
-  function onMainInput() {
+  function onMainInput(e) {
+    var el = e && e.target;
+    var id = el && el.id;
     state.isSample = false;
-    var ti = $('#targetInput'); if (ti) state.target = parseInput(ti.value, 1e12);
-    var fp = $('#feePctInput'); if (fp) { var v = parseInput(fp.value, 100); state.feePct = v == null ? 0 : v; state.feeEdited = true; }
-    var ff = $('#feeFixedInput'); if (ff) { state.feeFixed = parseInput(ff.value, 1e10); state.feeEdited = true; }
-    var pr = $('#priceInput'); if (pr) state.price = parseInput(pr.value, 1e10);
-    var vc = $('#varCostInput'); if (vc) state.varCost = parseInput(vc.value, 1e10);
-    var fx = $('#fixedCostInput'); if (fx) state.fixedCost = parseInput(fx.value, 1e12);
+    if (id === 'targetInput') {
+      state.target = parseInput(el.value, 1e12);
+    } else if (id === 'feePctInput') {
+      var v = parseInput(el.value, 100);
+      state.feePct = v == null ? 0 : v;
+      state.feeEdited = true;
+    } else if (id === 'feeFixedInput') {
+      state.feeFixed = parseInput(el.value, 1e10);
+      state.feeEdited = true;
+    } else if (id === 'priceInput') {
+      state.price = parseInput(el.value, 1e10);
+    } else if (id === 'varCostInput') {
+      state.varCost = parseInput(el.value, 1e10);
+    } else if (id === 'fixedCostInput') {
+      state.fixedCost = parseInput(el.value, 1e12);
+    }
     syncPlatformUI();
     renderSheet();
     updateStats();
