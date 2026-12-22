@@ -1,0 +1,7 @@
+# robots.txt — Tool 09 2027 Freelance & Digital Product ROI Calculator (served at /freelance-roi/robots.txt)
+# Crawlers read the host-level file at https://aniag8043-debug.github.io/robots.txt for this host;
+# this copy documents the tool's own sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://aniag8043-debug.github.io/freelance-roi/sitemap.xml
