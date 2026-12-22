@@ -263,6 +263,7 @@
         'sheet.colWeek': 'Per week',
         'sheet.best': 'Best',
         'sheet.scEmpty': 'Add a product in step 4 to compare up to three prices.',
+        'sheet.tableHint': 'Swipe the table sideways for Net / sale, Sales / mo, Break-even & Per week →',
         'sheet.summary': 'To net <strong>{target}</strong> a month you need <strong>{units}</strong> sales — about {daily} a day and {weekly} a week. At that volume: {rev} revenue, {fees} platform fees, {var} variable costs, {fixed} fixed costs and {net} kept. {be} sales cover your monthly fixed costs.',
         'sheet.invalid': 'Price too low: the platform fee and variable cost equal or exceed the unit price. Raise the price or cut costs to see a target.',
         'sheet.invalidPrice': 'Enter a unit price above 0 to see the sales math.',
@@ -536,6 +537,7 @@
         'sheet.colWeek': '주간',
         'sheet.best': '최단',
         'sheet.scEmpty': '4번 단계에서 상품을 추가해 단가 3개까지 비교해 보세요.',
+        'sheet.tableHint': '표를 옆으로 밀어 건당 순수익·월 필요 건수·손익분기·주간을 보세요 →',
         'sheet.summary': '월 <strong>{target}</strong>을 순수익으로 남기려면 <strong>{units}건</strong>을 팔면 됩니다 — 하루 약 {daily}건, 일주일 약 {weekly}건. 이때 매출 {rev}, 플랫폼 수수료 {fees}, 변동비 {var}, 고정비 {fixed}, 순수익 {net}. 월 고정비는 {be}건부터 회수됩니다.',
         'sheet.invalid': '단가가 너무 낮습니다: 플랫폼 수수료와 변동비가 단가와 같거나 넘습니다. 단가를 올리거나 비용을 줄여야 목표 건수가 계산됩니다.',
         'sheet.invalidPrice': '상품 단가를 0보다 크게 입력하면 판매 수식이 계산됩니다.',
@@ -1086,7 +1088,7 @@
           if (r.c.units < bestUnits) bestUnits = r.c.units;
         }
       });
-      h += '<p class="table-hint" aria-hidden="true">' + esc(ui['sheet.scNote']) + '</p>';
+      h += '<p class="table-hint" aria-hidden="true">' + esc(ui['sheet.tableHint']) + '</p>';
       h += '<div class="table-scroll"><table class="subtable sc-table"><thead><tr>'
         + '<th class="c-no" scope="col">' + esc(ui['sheet.colNo']) + '</th>'
         + '<th class="c-sub" scope="col">' + esc(ui['sheet.colProduct']) + '</th>'
